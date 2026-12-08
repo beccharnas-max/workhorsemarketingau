@@ -255,7 +255,7 @@ export default function Contact() {
         </div>
         <div style={{ borderTop: `1px solid ${BLACK}14`, paddingTop: "2rem", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem" }}>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.82rem", color: `${BLACK}40`, textTransform: "uppercase", letterSpacing: "0.12em", margin: 0 }}>
-            © {new Date().getFullYear()} Workhorse Marketing. All rights reserved.
+            © 2026 Workhorse Marketing. All rights reserved.
           </p>
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.82rem", color: `${BLACK}40`, textTransform: "uppercase", letterSpacing: "0.12em", margin: 0 }}>
             Marketing Consultant for Small Business

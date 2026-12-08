@@ -700,7 +700,7 @@ export default function Home() {
           <Link href="/contact">LET'S TALK</Link>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} WORKHORSE MARKETING. ALL RIGHTS RESERVED.</span>
+          <span>© 2026 WORKHORSE MARKETING. ALL RIGHTS RESERVED.</span>
           <span>MARKETING CONSULTANT FOR SMALL BUSINESS</span>
         </div>
       </footer>

@@ -673,8 +673,7 @@ export default function About() {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Workhorse Marketing. All rights
-            reserved.
+<span>© 2026 WORKHORSE MARKETING. ALL RIGHTS RESERVED.</span>
           </span>
           <span>Marketing Consultant for Small Business</span>
         </div>
