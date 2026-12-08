@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -10,7 +11,6 @@ const photo566 = "/Laptop1.jpg";
 const image1 = "/becc.png";
 const image2 = "/chair1.jpg";
 const image3 = "/Beccmaincrop.jpg";
-
 
 /* Self-contained: all the Boredom Project styles are embedded below, so there is no CSS file to import.
    Tailwind is not required for this page. */
@@ -95,7 +95,6 @@ const css = `
 
 /* This page has its own footer, so hide the layout's while it is showing */
 footer:not(.app *) { display: none !important; }
-
 
 .button-dark, .button-light { display: inline-flex; justify-content: center; align-items: center; gap: 28px; border: 2px solid var(--ink); padding: 14px 18px; font: 500 12px "DM Mono", monospace; transition: transform .2s, box-shadow .2s; }
 .button-dark:hover, .button-light:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
@@ -266,6 +265,35 @@ footer:not(.app *) { display: none !important; }
 
 .app :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
+/* ---------- Homepage preloader ---------- */
+.wh-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  background: #FFF7FA;
+  animation: whPreloaderFade .35s ease 1.65s forwards;
+}
+
+.wh-preloader-spinner {
+  width: 27px;
+  height: 27px;
+  border: 3px solid rgba(255, 238, 140, .28);
+  border-top-color: #FFEE8C;
+  border-right-color: #FFEE8C;
+  border-radius: 50%;
+  animation: whPreloaderSpin .75s linear infinite;
+}
+
+@keyframes whPreloaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes whPreloaderFade {
+  to { opacity: 0; visibility: hidden; }
+}
+
 @media (max-width: 900px) {
   .intro-top { grid-template-columns: 1fr; }
   .wh-stats { grid-template-columns: 1fr 1fr; }
@@ -376,12 +404,19 @@ function ResultModal({ r, onClose }: { r: Result; onClose: () => void }) {
 }
 
 export default function Home() {
+  const [showPreloader, setShowPreloader] = useState(true);
   const [openResult, setOpenResult] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState(0);
 
   const [introRef, introSeen] = useInView<HTMLElement>(0.3);
   const [statsRef, statsSeen] = useInView<HTMLDivElement>(0.25);
   const [cardsRef, cardsSeen] = useInView<HTMLDivElement>(0.15);
+
+  // Show the homepage preloader for two seconds on page load.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowPreloader(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Hero: scroll progress drives the wall sliding out (--w) and the blob rolling away (--b)
   const heroRef = useRef<HTMLElement>(null);
@@ -534,6 +569,12 @@ export default function Home() {
   return (
     <div className="app">
       <style>{css}</style>
+
+      {showPreloader && (
+        <div className="wh-preloader" role="status" aria-label="Loading homepage">
+          <span className="wh-preloader-spinner" aria-hidden="true" />
+        </div>
+      )}
 
       <main>
         {/* Hero */}
